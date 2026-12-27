@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Логлайн на салфетке — Лекции о сценарном искусстве</title>
+  <link rel="preconnect" href="https://googleapis.com">
+  <link rel="preconnect" href="https://gstatic.com" crossorigin>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">ЛОГЛАЙН НА САЛФЕТКЕ</a>
+      <nav class="nav">
+        <a href="#lectures">Лекции и статьи</a>
+        <a href="#about">Об авторе</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <p class="scene-heading">ИНТ. РАБОЧИЙ СТОЛ СЦЕНАРИСТА — ДЕНЬ</p>
+        <h1>Драматургия игрового кино без воды и академической скуки</h1>
+        <p class="hero-sub">Онлайн-лекции и разборы о том, как устроены сильные истории. Читайте ознакомительные статьи бесплатно и забирайте полные видеолекции в одном клике.</p>
+        <a href="#lectures" class="btn btn-primary">Перейти к лекциям</a>
+      </div>
+    </section>
+
+    <section id="lectures" class="catalog">
+      <div class="container">
+        <div class="catalog-header">
+          <h2>Лекции и материалы</h2>
+          <div class="filters" id="filters">
+            <button class="filter-btn active" data-category="Все">Все</button>
+            <button class="filter-btn" data-category="Структура">Структура</button>
+            <button class="filter-btn" data-category="Персонажи">Персонажи</button>
+            <button class="filter-btn" data-category="Диалоги">Диалоги</button>
+            <button class="filter-btn" data-category="Жанры">Жанры</button>
+            <button class="filter-btn" data-category="Индустрия">Индустрия</button>
+          </div>
+        </div>
+
+        <div class="posts-grid" id="posts-grid">
+          <!-- Карточки подгружаются автоматически из content/posts.json -->
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="about">
+      <div class="container about-inner">
+        <div class="about-label">ТИТР: ОБ АВТОРЕ</div>
+        <div class="about-content">
+          <h2>Анна Ларина</h2>
+          <p>Сценарист игрового кино, выпускница Высшей школы режиссёров и сценаристов (ВШРиС). Автор четырёх изданных и реализованных работ.</p>
+          <p>В проекте «Логлайн на салфетке» я разбираю ремесло сценариста на конкретные инструменты: от поиска зерна истории до полировки финальных реплик и работы с продюсерами.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© Анна Ларина — «Логлайн на салфетке»</span>
+      <a href="/admin/" class="admin-link">Вход для автора</a>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script>
+    if (window.netlifyIdentity) {
+      window.netlifyIdentity.on("init", user => {
+        if (!user) {
+          window.netlifyIdentity.on("login", () => {
+            document.location.href = "/admin/";
+          });
+        }
+      });
+    }
+  </script>
+</body>
+</html>
