@@ -1,0 +1,31 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "lectures"
+    label: "Лекции и статьи"
+    files:
+      - label: "Список всех лекций"
+        name: "posts"
+        file: "content/posts.json"
+        fields:
+          - label: "Лекции"
+            name: "items"
+            widget: "list"
+            summary: "{{fields.title}} ({{fields.category}} — {{fields.price}})"
+            fields:
+              - {label: "Уникальный ID (латиницей, без пробелов, например: hero-arc)", name: "id", widget: "string"}
+              - {label: "Название лекции", name: "title", widget: "string"}
+              - label: "Тема"
+                name: "category"
+                widget: "select"
+                options: ["Структура", "Персонажи", "Диалоги", "Жанры", "Индустрия"]
+              - {label: "Длительность лекции", name: "duration", widget: "string", default: "1 ч. 30 мин."}
+              - {label: "Цена", name: "price", widget: "string", default: "1 500 ₽"}
+              - {label: "Ссылка на платёжный бот банка", name: "payment_url", widget: "string"}
+              - {label: "Краткий анонс для карточки", name: "excerpt", widget: "text"}
+              - {label: "Текст ознакомительной статьи", name: "body", widget: "markdown"}
