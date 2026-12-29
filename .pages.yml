@@ -1,0 +1,27 @@
+content:
+  - name: posts
+    type: file
+    path: content/post.json
+    fields:
+      - name: items
+        type: object
+        list: true
+        fields:
+          - name: id
+            type: string
+          - name: title
+            type: string
+          - name: category
+            type: string
+          - name: duration
+            type: string
+            default: "1 час. 30 мин."
+          - name: price
+            type: string
+            default: "1 500 ₽"
+          - name: payment_url
+            type: string
+          - name: excerpt
+            type: text
+          - name: body
+            type: rich-text
