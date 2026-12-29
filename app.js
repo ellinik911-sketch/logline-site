@@ -1,6 +1,6 @@
 async function loadPosts() {
   try {
-    const response = await fetch('content/posts.json');
+    const response = await fetch('content/post.json');
     const data = await response.json();
     return data.items || [];
   } catch (error) {
