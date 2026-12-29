@@ -60,8 +60,7 @@ async function initCatalog() {
     });
   });
 
-  renderCards('Все');
-}
+grid.innerHTML = '<p style="color:var(--text-muted);">Выберите рубрику выше, чтобы открыть материалы.</p>';}
 
 // Инициализация страницы статьи
 async function initArticle() {
